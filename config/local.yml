@@ -1,0 +1,4 @@
+storage_path:
+grpc:
+  port: 5002
+  timeout: 5s
