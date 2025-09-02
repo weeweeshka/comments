@@ -1,4 +1,4 @@
-storage_path:
+storage_path: "postgres://postgres:12345@db:5432/tataisk?sslmode=disable"
 grpc:
   port: 5002
   timeout: 5s

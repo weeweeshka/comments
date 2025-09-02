@@ -55,10 +55,10 @@ func (s *Storage) CreateCommentDB(ctx context.Context, filmID int32, title strin
 	return commentID, nil
 }
 
-func (s *Storage) GetCommentsDB(ctx context.Context, commentID int32) ([]models.Comment, error) {
+func (s *Storage) GetCommentsDB(ctx context.Context, filmID int32) ([]models.Comment, error) {
 	var comments []models.Comment
 
-	err := s.db.QueryRow(ctx, `SELECT * FROM comments WHERE id = $1`, commentID).Scan(&comments)
+	err := s.db.QueryRow(ctx, `SELECT * FROM tataisk WHERE id = $1`, filmID).Scan(&comments)
 	if err != nil {
 		return nil, fmt.Errorf("error getting comments: %w", err)
 	}

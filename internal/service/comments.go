@@ -14,7 +14,7 @@ type Comments struct {
 
 type CommentsRepo interface {
 	CreateCommentDB(ctx context.Context, filmID int32, title string, content string) (int32, error)
-	GetCommentsDB(ctx context.Context, commentID int32) ([]models.Comment, error)
+	GetCommentsDB(ctx context.Context, filmID int32) ([]models.Comment, error)
 	DeleteCommentDB(ctx context.Context, commentID int32) (bool, error)
 }
 

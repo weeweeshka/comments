@@ -17,11 +17,13 @@ type GRPC struct {
 
 func MustLoadConfig() *Config {
 	configPath := "config/local.yaml"
+
 	if _, err := os.Stat(configPath); os.IsNotExist(err) {
-		panic("Config file does not exist")
+		panic("config file not found: " + configPath)
 	}
 
 	var cfg Config
+
 	if err := cleanenv.ReadConfig(configPath, &cfg); err != nil {
 		panic(err)
 	}

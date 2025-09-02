@@ -1,4 +1,4 @@
-package bulidApp
+package buildApp
 
 import (
 	runGrpc "github.com/weeweeshka/comments/internal/app/runApp"
